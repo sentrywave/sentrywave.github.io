@@ -134,18 +134,19 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .hero-facts span { font-size: .88rem; color: var(--muted); }
 
 /* Stacked product windows */
-.stack { position: relative; height: 560px; align-self: end; }
-.stack .window { position: absolute; width: 78%; }
-.stack .w1 { right: 0; top: 18px; z-index: 1; transform: rotate(1.5deg); }
-.stack .w2 { left: 0; top: 150px; z-index: 2; transform: rotate(-2deg); }
-.stack .w3 { right: 4%; top: 290px; z-index: 3; }
+.stack { position: relative; height: 600px; align-self: end; }
+.stack .window { position: absolute; width: 74%; }
+.stack .w1 { right: 0; top: 12px; z-index: 1; transform: rotate(1.5deg); }
+.stack .w2 { left: 0; top: 108px; z-index: 2; transform: rotate(-2deg); }
+.stack .w3 { right: 2%; top: 204px; z-index: 3; transform: rotate(1deg); }
+.stack .w4 { left: 8%; top: 300px; z-index: 4; }
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 8px; }
   .hero-copy { padding-bottom: 24px; }
-  .stack { height: 440px; max-width: 640px; width: 100%; margin: 0 auto; }
-  .stack .w2 { top: 110px; } .stack .w3 { top: 220px; }
+  .stack { height: 540px; max-width: 640px; width: 100%; margin: 0 auto; }
+  .stack .w2 { top: 72px; } .stack .w3 { top: 144px; } .stack .w4 { top: 216px; }
 }
-@media (max-width: 560px) { .stack { height: 300px; } .stack .w2 { top: 70px; } .stack .w3 { top: 140px; } .hero-facts div { padding-right: 1.1rem; margin-right: 1.1rem; } }
+@media (max-width: 560px) { .stack { height: 340px; } .stack .w2 { top: 46px; } .stack .w3 { top: 92px; } .stack .w4 { top: 138px; } .hero-facts div { padding-right: 1.1rem; margin-right: 1.1rem; } }
 
 /* Browser window frame */
 .window { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid rgba(18, 18, 18, .08); }
@@ -221,7 +222,13 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .p-hotspot { --p: #1d64d8; --p-bg: linear-gradient(150deg, #eaf1fd, #d7e5fb); }
 .p-dariro { --p: #c99a00; --p-bg: linear-gradient(150deg, #1c1c22, #0b0b0f); }
 .p-buildmate { --p: #f57c00; --p-bg: linear-gradient(150deg, #fff1e3, #ffe0c2); }
+.p-hidey { --p: #5b3fd9; --p-bg: linear-gradient(150deg, #f3f0fd, #e2dbfa); }
 .p-dariro .product-brand .name span { color: #e6b800; }
+.product-brand .name .status {
+  display: inline-block; vertical-align: middle; margin-left: .45rem; padding: .18rem .55rem; border-radius: 999px;
+  font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2;
+  color: var(--p); background: color-mix(in srgb, var(--p) 12%, #fff); border: 1px solid color-mix(in srgb, var(--p) 28%, #fff);
+}
 
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: -0.75rem 0 1.75rem; }
 .chip { font-size: .8rem; font-weight: 600; padding: .3rem .7rem; border-radius: 999px; background: var(--sand); border: 1px solid var(--line); color: var(--text); }

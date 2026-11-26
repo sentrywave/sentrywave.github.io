@@ -28,7 +28,7 @@ SOCIAL = {
 COMPANIES = {
     "sentrywave": {
         "name": "Sentrywave (Private) Limited", "short": "Sentrywave", "no": "104894A1042026", "css": "",
-        "about": "Software development, payments and online platforms. Builds and runs SentryWave Hotspot and Dariro.",
+        "about": "Software development, payments and online platforms. Builds and runs SentryWave Hotspot, Dariro and Hidey.",
     },
     "siteaxis": {
         "name": "SiteAxis Enterprises (Private) Limited", "short": "SiteAxis Enterprises", "no": "139680A0292026", "css": " siteaxis",
@@ -43,40 +43,55 @@ PRODUCTS = [
         "headline": "Sell WiFi access. Get paid by mobile money.",
         "summary": "A billing platform for WiFi providers. Customers join your WiFi, pick a package and pay with EcoCash, InnBucks or O'mari, and their token reaches your router automatically.",
         "points": [
-            "Customers pay on their phone with EcoCash, InnBucks or O'mari",
-            "Tokens are created on the router for you, and stock tops itself up",
-            "Works with MikroTik and Ruijie, even without a public IP",
+            "Customers pay on their phone with EcoCash, InnBucks or O'mari, in US dollars or ZiG",
+            "Tokens reach your MikroTik or Ruijie router automatically, even without a public IP",
+            "Suspend or revoke a sold token from your dashboard, and the router disconnects it",
         ],
-        "chips": ["MikroTik", "Ruijie", "RADIUS", "Mobile money"],
+        "chips": ["MikroTik", "Ruijie", "RADIUS", "USD and ZiG", "Mobile money"],
         "shot": "hotspot.webp", "shot_alt": "The SentryWave Hotspot home page, showing a phone choosing a WiFi package and paying by mobile money",
     },
     {
         "key": "dariro", "name": "Dariro", "url": "https://dariro.co.zw/", "domain": "dariro.co.zw",
         "company": "sentrywave", "category": "Paid social media promotion",
-        "headline": "Brands pay. Promoters post. Everyone gets what they paid for.",
-        "summary": "Paid promotion on social media in Zimbabwe. Brands put their song, show, shop or cause in front of real followers, and Dariro holds the money until the post is up.",
+        "headline": "Brands pay. Promoters post. Dariro holds the money in between.",
+        "summary": "Paid promotion on social media in Zimbabwe. Brands put their song, show, shop or cause in front of real followers, with a campaign for many promoters or an offer to one they choose, and nobody is paid until the post is up.",
         "points": [
-            "A brand's money is held from the moment a promoter takes the job, and returned if nobody posts",
-            "Every promoter profile is checked: no bought likes, no fake followers",
-            "Promoters are paid to their wallet within 48 hours, and cash out to EcoCash",
+            "A brand's money is held the moment a promoter takes the job, and returned if nobody posts",
+            "Promoters verify each profile by signing in with the platform: no bought followers, no fake likes",
+            "Promoters see what they receive after Dariro's 20% fee, are paid within 48 hours and cash out to EcoCash",
         ],
-        "chips": ["TikTok", "Instagram", "Facebook", "X", "YouTube"],
-        "shot": "dariro.webp", "shot_alt": "The Dariro home page: Brands pay. Promoters post. Everyone gets what they paid for.",
+        "chips": ["TikTok", "Instagram", "Facebook", "YouTube"],
+        "shot": "dariro.webp", "shot_alt": "The Dariro home page: Brands pay. Promoters post. Dariro holds the money in between.",
     },
     {
         "key": "buildmate", "name": "BuildMate", "url": "https://buildmate.co.zw/", "domain": "buildmate.co.zw",
         "company": "siteaxis", "category": "Building materials delivery",
         "headline": "Bricks, sand and stone delivered. Priced in 30 seconds.",
-        "summary": "Compare brick yards and quarries around Harare, see the full delivered price to your site, and order online or on WhatsApp.",
+        "summary": "Compare brick yards and quarries around Harare, see the full delivered price to your site and get a numbered quotation. Order online, or with the sales team on WhatsApp or by phone.",
         "points": [
-            "Prices straight from the yards, with delivery and road fees included",
+            "Prices straight from the yards, with transport and road tolls included",
             "Pay with EcoCash, OneMoney, card or bank transfer, or on delivery",
-            "Building from abroad? Pay by Visa or Mastercard and we deliver to your site",
+            "Building from abroad? Pay by card, or let family pay a quotation with the code printed on it",
         ],
-        "chips": ["Harare", "Chitungwiza", "Ruwa", "Norton", "Marondera"],
+        "chips": ["Harare", "Chitungwiza", "Epworth", "Ruwa", "Norton", "Marondera"],
         "shot": "buildmate.webp", "shot_alt": "The BuildMate home page with an instant delivered-price calculator for bricks",
     },
+    {
+        "key": "hidey", "name": "Hidey", "url": "https://hidey.link/", "domain": "hidey.link",
+        "company": "sentrywave", "category": "Anonymous confessions and questions", "status": "Beta",
+        "headline": "Say it. Stay hidden.",
+        "summary": "Anonymous confessions, questions and advice. People get their own link, answer what is sent on a card others can share and vote on, and every message is checked before anyone sees it.",
+        "points": [
+            "A link in 10 seconds, to share on a status, in a bio or as a QR code",
+            "Every message is screened before anyone sees it, and real people's names are blurred",
+            "Anyone who sounds in trouble is seen by a person, never posted. For people aged 18 and over",
+        ],
+        "chips": ["Confess", "Ask", "Advice", "Verdict polls", "18+"],
+        "shot": "hidey.webp", "shot_alt": "The Hidey home page: Say it. Stay hidden. An anonymous confession card with a verdict poll",
+    },
 ]
+
+APP_CATEGORY = {"hotspot": "BusinessApplication", "dariro": "BusinessApplication", "hidey": "SocialNetworkingApplication"}
 
 
 # ---------------------------------------------------------------- icons
@@ -128,6 +143,8 @@ def mark(p):
         return f'<span class="mark" style="background:#1d64d8;color:#fff">{I["wifi"]}</span>'
     if p["key"] == "dariro":
         return '<span class="mark"><img src="/assets/img/products/dariro-mark.png" width="128" height="128" alt=""></span>'
+    if p["key"] == "hidey":
+        return '<span class="mark"><img src="/assets/img/products/hidey-mark.svg" width="32" height="32" alt=""></span>'
     return '<span class="mark" style="background:#fff"><img src="/assets/img/products/buildmate-mark.png" width="256" height="256" alt=""></span>'
 
 
@@ -143,13 +160,13 @@ def org_graph():
             "alternateName": ["Sentrywave (Pvt) Ltd", "SentryWave"],
             "url": SITE + "/", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/brand/icon-512.png", "width": 512, "height": 512},
             "image": f"{SITE}/assets/img/brand/og-image.png",
-            "description": "Zimbabwean software company that builds and runs SentryWave Hotspot and Dariro, and builds software and payment integrations for clients.",
+            "description": "Zimbabwean software company that builds and runs SentryWave Hotspot, Dariro and Hidey, and builds software and payment integrations for clients.",
             "email": EMAIL, "telephone": PHONE,
             "address": {"@type": "PostalAddress", "addressLocality": "Harare", "addressCountry": "ZW"},
             "areaServed": {"@type": "Country", "name": "Zimbabwe"},
             "identifier": {"@type": "PropertyValue", "propertyID": "CIPZ company number", "value": sw["no"]},
             "sameAs": list(SOCIAL.values()),
-            "knowsAbout": ["Software development", "Mobile money payments", "EcoCash", "WiFi hotspot billing", "Online marketplaces", "Influencer marketing"],
+            "knowsAbout": ["Software development", "Mobile money payments", "EcoCash", "WiFi hotspot billing", "Online marketplaces", "Influencer marketing", "Content moderation"],
             "brand": [{"@type": "Brand", "name": p["name"], "url": p["url"]} for p in PRODUCTS if p["company"] == "sentrywave"],
             "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL, "telephone": PHONE, "areaServed": "ZW", "availableLanguage": "English"}],
         },
@@ -173,7 +190,7 @@ def products_ld():
             {"@type": "ListItem", "position": i + 1, "item": {
                 "@type": "WebApplication" if p["key"] != "buildmate" else "OnlineStore",
                 "name": p["name"], "url": p["url"], "description": p["summary"],
-                **({"applicationCategory": "BusinessApplication", "operatingSystem": "Web"} if p["key"] != "buildmate" else {}),
+                **({"applicationCategory": APP_CATEGORY[p["key"]], "operatingSystem": "Web"} if p["key"] != "buildmate" else {}),
                 "provider": {"@id": ORG_ID} if p["company"] == "sentrywave" else {"@id": f"{SITE}/#siteaxis"},
             }} for i, p in enumerate(PRODUCTS)
         ],
@@ -398,19 +415,20 @@ PARTNERS = f"""
 # ---------------------------------------------------------------- pages
 
 def index():
-    h, d, b = PRODUCTS
+    h, d, b, hy = PRODUCTS
     rows = []
     for i, p in enumerate(PRODUCTS):
         c = COMPANIES[p["company"]]
         ticks = "\n".join(f'                        <li>{I["tick"]}<span>{t}</span></li>' for t in p["points"])
         chips = "".join(f'<span class="chip">{x}</span>' for x in p["chips"])
-        dome = "#ffd23f" if p["key"] == "dariro" else "#121212"
+        dome = {"dariro": "#ffd23f", "hidey": "#5b3fd9"}.get(p["key"], "#121212")
+        status = f' <span class="status">{p["status"]}</span>' if p.get("status") else ""
         rows.append(f"""
             <article class="product p-{p["key"]}{" flip" if i % 2 else ""}" id="{p["key"]}">
                 <div class="product-copy reveal">
                     <div class="product-brand">
                         {mark(p)}
-                        <div><div class="name">{p["name"]}</div><div class="domain">{p["category"]} &middot; {p["domain"]}</div></div>
+                        <div><div class="name">{p["name"]}{status}</div><div class="domain">{p["category"]} &middot; {p["domain"]}</div></div>
                     </div>
                     <h3>{p["headline"]}</h3>
                     <p>{p["summary"]}</p>
@@ -443,7 +461,8 @@ def index():
                 </article>""" for n, t, x, cs in services)
 
     desc = ("Sentrywave is a Harare software company that builds and runs SentryWave Hotspot (WiFi billing by mobile money), "
-            "Dariro (paid social media promotion) and, through SiteAxis Enterprises, BuildMate (building materials delivery).")
+            "Dariro (paid social media promotion), Hidey (anonymous confessions and questions) and, through SiteAxis Enterprises, "
+            "BuildMate (building materials delivery).")
     return head("index.html", "Sentrywave | Software company in Harare, Zimbabwe", desc,
                 org_graph() + [products_ld()], preload="/assets/img/products/hotspot.webp") + header("/") + f"""
     <main id="main">
@@ -453,21 +472,22 @@ def index():
                 <div class="hero-copy">
                     <span class="eyebrow"><span class="dot"></span>Software company &middot; Harare, Zimbabwe</span>
                     <h1>We build the software. <span class="hl">Then we run the business on it.</span></h1>
-                    <p class="lead">Sentrywave designs, builds and operates digital products for Zimbabwe: WiFi billing, paid social promotion and building materials delivery, all taking payment the way people here actually pay.</p>
+                    <p class="lead">Sentrywave designs, builds and operates digital products for Zimbabwe: WiFi billing, paid social promotion, building materials delivery and anonymous confessions, built for the phones and payments people here actually use.</p>
                     <div class="actions">
                         <a class="btn btn-primary" href="#products">See our products {I["arrow"]}</a>
                         <a class="btn btn-line" href="/contact.html">Start a project</a>
                     </div>
                     <div class="hero-facts">
-                        <div><strong>3</strong><span>products live</span></div>
+                        <div><strong>4</strong><span>products</span></div>
                         <div><strong>2</strong><span>registered companies</span></div>
                         <div><strong>6+</strong><span>ways to pay supported</span></div>
                     </div>
                 </div>
                 <div class="stack" aria-hidden="true">
                     {window(b, cls=" w1")}
-                    {window(d, cls=" w2")}
-                    {window(h, eager=True, cls=" w3")}
+                    {window(hy, cls=" w2")}
+                    {window(d, cls=" w3")}
+                    {window(h, eager=True, cls=" w4")}
                 </div>
             </div>
         </section>
@@ -476,7 +496,7 @@ def index():
             <div class="container">
                 <div class="section-head reveal">
                     <span class="eyebrow"><span class="dot"></span>Our products</span>
-                    <h2>Three businesses, built and run in-house</h2>
+                    <h2>Four products, built and run in-house</h2>
                     <p>Each one has its own customers, support and payments. They're also where we prove the tools we build for clients.</p>
                 </div>
 {rows}
@@ -518,7 +538,9 @@ def index():
 
 FAQ = [
     ("What does Sentrywave do?",
-     "Sentrywave (Private) Limited is a software company in Harare, Zimbabwe. It builds and runs its own products, SentryWave Hotspot and Dariro, and builds software and payment integrations for clients."),
+     "Sentrywave (Private) Limited is a software company in Harare, Zimbabwe. It builds and runs its own products, SentryWave Hotspot, Dariro and Hidey, and builds software and payment integrations for clients."),
+    ("What is Hidey?",
+     "Hidey (hidey.link) is Sentrywave's anonymous confessions, questions and advice app for people aged 18 and over, now in beta. Every message is screened before anyone sees it, real people's names are blurred, and anyone who sounds in trouble is seen by a person instead of being posted."),
     ("Who runs BuildMate?",
      "BuildMate is run by SiteAxis Enterprises (Private) Limited, company number 139680A0292026, which trades as BuildMate."),
     ("Is Sentrywave a registered company?",
@@ -596,9 +618,9 @@ def about():
 
 
 def contact():
-    h, d, b = PRODUCTS
+    h, d, b, hy = PRODUCTS
     page_ld = {"@type": "ContactPage", "@id": f"{SITE}/contact.html", "url": f"{SITE}/contact.html", "name": "Contact Sentrywave", "about": {"@id": ORG_ID}}
-    desc = f"Contact Sentrywave in Harare, Zimbabwe: {EMAIL}, {PHONE_SHOWN}. Support for SentryWave Hotspot, Dariro and BuildMate."
+    desc = f"Contact Sentrywave in Harare, Zimbabwe: {EMAIL}, {PHONE_SHOWN}. Support for SentryWave Hotspot, Dariro, BuildMate and Hidey."
     return head("contact.html", "Contact Sentrywave | Harare, Zimbabwe", desc,
                 org_graph() + [breadcrumbs("contact.html", "Contact"), page_ld]) + header("/contact.html") + f"""
     <main id="main">
@@ -622,6 +644,7 @@ def contact():
                         <div class="support-item">{mark(h)}<div><h3>SentryWave Hotspot</h3><p>Router setup, payments and tokens.</p><a href="{h["url"]}" rel="noopener">hotspot.sentrywave.com</a></div></div>
                         <div class="support-item">{mark(d)}<div><h3>Dariro</h3><p>Campaigns, promoters and payouts.</p><a href="mailto:support@dariro.co.zw">support@dariro.co.zw</a></div></div>
                         <div class="support-item">{mark(b)}<div><h3>BuildMate</h3><p>Prices, quotations and deliveries.</p><a href="mailto:sales@buildmate.co.zw">sales@buildmate.co.zw</a> &middot; <a href="tel:+263790090090">+263 790 090 090</a></div></div>
+                        <div class="support-item">{mark(hy)}<div><h3>Hidey</h3><p>Your link, messages and safety.</p><a href="https://hidey.link/help" rel="noopener">hidey.link/help</a></div></div>
                     </div>
                 </div>
             </div>
@@ -765,18 +788,18 @@ Sitemap: {SITE}/sitemap.xml
 
 def llms():
     prods = "\n".join(
-        f"- [{p['name']}]({p['url']}): {p['summary']} Run by {COMPANIES[p['company']]['name']}." for p in PRODUCTS)
+        f"- [{p['name']}]({p['url']}): {p['summary']}{' Status: ' + p['status'].lower() + '.' if p.get('status') else ''} Run by {COMPANIES[p['company']]['name']}." for p in PRODUCTS)
     comps = "\n".join(
         f"- {c['name']}, company number {c['no']}. {c['about']} Verify: {CIPZ.format(c['no'])}" for c in COMPANIES.values())
     return f"""# Sentrywave
 
-> Sentrywave (Private) Limited is a software company in Harare, Zimbabwe. It builds and runs its own products (SentryWave Hotspot and Dariro) and builds web and mobile software, mobile-money payment integrations and hosting for clients. BuildMate, a building materials delivery business, is run by the related company SiteAxis Enterprises (Private) Limited.
+> Sentrywave (Private) Limited is a software company in Harare, Zimbabwe. It builds and runs its own products (SentryWave Hotspot, Dariro and Hidey) and builds web and mobile software, mobile-money payment integrations and hosting for clients. BuildMate, a building materials delivery business, is run by the related company SiteAxis Enterprises (Private) Limited.
 
 Key facts:
 
 - Location: Harare, Zimbabwe. Serves customers across Zimbabwe.
 - Contact: {EMAIL}, {PHONE_SHOWN}
-- Payment methods supported across the products: EcoCash, InnBucks, O'mari, OneMoney, Visa, Mastercard, bank transfer, cash on delivery.
+- Payment methods supported across the products: EcoCash, InnBucks, O'mari, OneMoney, Visa, Mastercard, bank transfer, cash on delivery. SentryWave Hotspot takes US dollars and ZiG.
 - Hardware supported by SentryWave Hotspot: MikroTik (RouterOS) and Ruijie/Reyee routers.
 
 ## Products
